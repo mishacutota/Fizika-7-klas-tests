@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Фізика 7 клас (Бар'яхтар, 2024) — Параграфи та нескінченні тренажери</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1333;
+  --muted:#6b6486;
+  --primary:#7c3aed;
+  --primary-dark:#5b21b6;
+  --pink:#ec4899;
+  --orange:#f97316;
+  --cheese:#fbbf24;
+  --dough:#e8b86a;
+  --wheat:#fff6e3;
+  --wheat-border:#f3d59b;
+  --pep:#dc4a4a;
+  --mint:#10b981;
+  --sky:#0ea5e9;
+  --bg:#fdfaf5;
+  --bg2:#f6f1ff;
+  --card:#ffffff;
+  --card2:#faf8ff;
+  --line:#ece5f8;
+  --shadow:0 12px 36px -16px rgba(76,29,149,.28);
+  --outline:#1a1333;
+  --radius:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:118px;overflow-x:clip}
+body{
+  font-family:'Nunito',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+
+/* ---------- PROGRESS ---------- */
+#progress{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--primary),var(--pink),var(--orange));z-index:10000;transition:width .1s linear;pointer-events:none}
+
+/* ---------- CLEAN ORIGINAL TOP NAV ---------- */
+nav{
+  position:sticky;top:0;z-index:900;
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  background:rgba(255,255,255,.78);
+  border-bottom:1px solid rgba(124,58,237,.12);
+  box-shadow:0 6px 30px -22px rgba(76,29,149,.6);
+}
+.nav-inner{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;padding-right:74px}
+.logo{font-weight:900;font-size:1.05rem;letter-spacing:-.02em;display:flex;align-items:center;gap:9px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.logo .dot{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--orange),var(--pink));display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:900;box-shadow:0 4px 12px -4px rgba(249,115,22,.6)}
+.nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.83rem;font-weight:800;padding:7px 11px;border-radius:10px;white-space:nowrap;transition:.2s;position:relative;overflow:hidden}
+.nav-links a::before{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(135deg,rgba(124,58,237,.14),rgba(236,72,153,.14));opacity:0;transition:opacity .2s}
+.nav-links a:hover::before,.nav-links a.active-sec::before{opacity:1}
+.nav-links a:hover,.nav-links a.active-sec{color:var(--primary-dark)}
+
+/* ---------- LAYOUT ---------- */
+.container{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:52px 0;scroll-margin-top:76px;position:relative}
+.sec-head{margin-bottom:24px}
+.sec-tag{display:inline-flex;align-items:center;gap:8px;font-size:.73rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);background:#f1ebff;padding:6px 14px;border-radius:99px;margin-bottom:10px}
+h2{font-size:clamp(1.5rem,3.8vw,2.25rem);font-weight:900;letter-spacing:-.03em;line-height:1.15;margin-bottom:8px}
+.sec-head h2{background:linear-gradient(120deg,var(--ink) 30%,var(--primary-dark) 70%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:1rem;max-width:680px;font-weight:700}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;overflow:hidden;padding:44px 0 56px;
+  background:
+    radial-gradient(900px 500px at 10% -10%,#fff1e0 0%,transparent 60%),
+    radial-gradient(800px 500px at 95% 0%,#ffe0ee 0%,transparent 55%),
+    linear-gradient(180deg,#ffffff,#fdfaf5);
+}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:36px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:7px 16px;font-size:.8rem;font-weight:900;color:var(--primary-dark);margin-bottom:14px;box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(1.95rem,5vw,3.3rem);font-weight:900;letter-spacing:-.04em;line-height:1.06;margin-bottom:14px}
+.hero h1 .grad{background:linear-gradient(120deg,var(--orange),var(--pink) 55%,var(--primary));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:1.05rem;color:var(--muted);max-width:540px;margin-bottom:22px;font-weight:700}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ---------- BUTTONS ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(135deg,var(--orange),var(--pink));
+  color:#fff;text-decoration:none;font-weight:900;font-size:.96rem;
+  padding:14px 26px;border-radius:16px;border:none;cursor:pointer;
+  box-shadow:0 16px 34px -12px rgba(236,72,153,.55);
+  transition:transform .18s ease,box-shadow .18s ease;
+  font-family:inherit;letter-spacing:.01em;position:relative;overflow:hidden;isolation:isolate;
+}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transition:left .55s ease}
+.btn:hover::after{left:130%}
+.btn:hover{transform:translateY(-3px);box-shadow:0 22px 42px -14px rgba(236,72,153,.65)}
+.btn:active{transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--primary-dark);box-shadow:var(--shadow);border:2px solid var(--line)}
+.btn.ghost:hover{border-color:#d8c7ff}
+.btn.mint{background:linear-gradient(135deg,var(--mint),var(--sky));box-shadow:0 16px 34px -12px rgba(16,185,129,.5)}
+.btn.sm{padding:9px 16px;font-size:.84rem;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none}
+
+.hero-facts{display:flex;gap:24px;margin-top:28px;flex-wrap:wrap}
+.fact b{display:block;font-size:1.5rem;font-weight:900;color:var(--primary-dark);line-height:1.1}
+.fact span{font-size:.8rem;color:var(--muted);font-weight:800}
+
+.hero-visual{display:grid;place-items:center;position:relative}
+.hero-visual::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.42),rgba(236,72,153,.18) 55%,transparent 70%);filter:blur(24px);z-index:-1;animation:float 9s ease-in-out infinite}
+.hero-visual svg{
+  animation:float 7s ease-in-out infinite;
+  filter:drop-shadow(0 3px 0 var(--outline)) drop-shadow(0 28px 38px rgba(124,58,237,.25));
+}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+.hero-bubble{position:absolute;background:#fff;border-radius:16px;padding:8px 14px;font-weight:900;box-shadow:var(--shadow);border:2px solid var(--line);font-size:.88rem;animation:float 5s ease-in-out infinite;z-index:2}
+.hero-bubble.b1{top:4%;right:2%;color:var(--orange);animation-delay:.3s}
+.hero-bubble.b2{bottom:8%;left:0;color:var(--pink);animation-delay:.7s}
+
+/* ---------- PARAGRAPH CARD ---------- */
+.para-card{
+  position:relative;overflow:hidden;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
+  border:1.5px solid rgba(124,58,237,.15);
+  border-radius:28px;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 20px 46px -26px rgba(76,29,149,.42);
+  padding:28px;
+  scroll-margin-top:96px;
+  transition:transform .28s cubic-bezier(.2,.8,.3,1),box-shadow .28s,border-color .28s;
+}
+.para-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),rgba(124,58,237,.12),transparent 62%);
+  opacity:0;transition:opacity .3s;
+}
+.para-card:hover::after{opacity:1}
+
+.para-top{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.para-art{
+  background:radial-gradient(circle at 50% 45%,#fff7e6,#f6f1ff 80%);
+  border:2px solid var(--line);border-radius:22px;padding:14px;
+  display:grid;place-items:center;
+}
+.para-story p{font-size:.98rem;font-weight:700;color:var(--ink);margin-bottom:10px}
+.para-story p:last-child{margin-bottom:0}
+.para-formula-strip{
+  display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-top:10px;padding:9px 15px;border-radius:14px;
+  background:var(--bg2);border:1.5px solid var(--line);
+  font-size:.92rem;font-weight:900;color:var(--primary-dark);
+}
+
+/* ---------- EMBEDDED INFINITE TRAINER ---------- */
+.mini-trainer{
+  background:var(--card2);
+  border:2px solid var(--line);
+  border-radius:22px;
+  padding:20px;
+}
+.mini-trainer-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.mini-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.75rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;
+  padding:5px 12px;border-radius:99px;background:#f1ebff;color:var(--primary-dark);
+}
+.mini-q{font-size:1.06rem;font-weight:900;color:var(--ink);margin-bottom:14px;line-height:1.4}
+
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opt{
+  padding:12px 14px;border:2.5px solid var(--line);border-radius:15px;background:var(--card);
+  cursor:pointer;font-weight:900;font-size:.94rem;font-family:inherit;color:var(--ink);
+  transition:.18s;text-align:left;display:flex;align-items:center;gap:10px;min-height:48px;
+}
+.opt:hover:not(:disabled){border-color:var(--primary);background:#faf8ff;transform:translateY(-2px)}
+.opt .opt-key{width:28px;height:28px;border-radius:9px;background:var(--bg2);color:var(--primary-dark);display:grid;place-items:center;font-size:.82rem;flex-shrink:0}
+.opt.correct{border-color:var(--mint);background:#e8fbf3;color:#047857}
+.opt.correct .opt-key{background:var(--mint);color:#fff}
+.opt.wrong{border-color:#ef4444;background:#fdecec;color:#b91c1c}
+.opt.wrong .opt-key{background:#ef4444;color:#fff}
+.opt:disabled{cursor:default;transform:none}
+
+.num-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num-input{
+  width:165px;padding:11px 15px;border-radius:14px;border:2.5px solid var(--line);
+  background:var(--card);color:var(--ink);font-family:inherit;font-size:1.02rem;font-weight:900;
+  outline:none;transition:.2s;
+}
+.num-input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(124,58,237,.14)}
+.unit-tag{font-size:.96rem;font-weight:900;color:var(--primary-dark);background:var(--bg2);padding:10px 14px;border-radius:12px;border:2px solid var(--line)}
+
+.sol-box{
+  margin-top:14px;padding:14px 16px;border-radius:16px;font-weight:800;font-size:.9rem;
+  animation:pop .28s ease;display:none;line-height:1.5;
+}
+.sol-box.ok{display:block;background:#e8fbf3;border:2px solid #6ee7b7;color:#065f46}
+.sol-box.no{display:block;background:#fff5f5;border:2px solid #fca5a5;color:#991b1b}
+@keyframes pop{0%{transform:scale(.95);opacity:0}100%{transform:scale(1);opacity:1}}
+
+.mini-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--line);
+}
+.mini-stats{font-size:.82rem;font-weight:800;color:var(--muted)}
+
+/* ---------- FINAL MARATHON & EXAM ---------- */
+.final-box{
+  background:rgba(255,255,255,.92);
+  border:2px solid var(--line);
+  border-radius:28px;
+  padding:28px;
+  box-shadow:var(--shadow);
+}
+.mode-pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.mode-btn{
+  padding:11px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);
+  color:var(--ink);font-weight:900;font-size:.88rem;cursor:pointer;font-family:inherit;transition:.18s;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.mode-btn:hover{border-color:var(--primary);transform:translateY(-1px)}
+.mode-btn.active{background:linear-gradient(135deg,var(--primary),var(--pink));color:#fff;border-color:transparent;box-shadow:0 10px 24px -10px rgba(124,58,237,.65)}
+
+.exam-term-pills{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:10px;
+  margin-top:16px;
+}
+.term-btn{
+  padding:12px 14px;
+  border-radius:16px;
+  border:2px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.16);
+  color:#fff;
+  font-family:inherit;
+  font-weight:900;
+  font-size:.88rem;
+  cursor:pointer;
+  text-align:left;
+  transition:.18s;
+  backdrop-filter:blur(8px);
+}
+.term-btn span{display:block;font-size:.75rem;font-weight:700;opacity:.88;margin-top:2px}
+.term-btn:hover{background:rgba(255,255,255,.26);transform:translateY(-2px)}
+.term-btn.active{
+  background:#fff;
+  color:var(--primary-dark);
+  border-color:#fff;
+  box-shadow:0 12px 26px -10px rgba(26,19,51,.5);
+}
+.term-btn.active span{color:var(--muted);opacity:1}
+
+.hl{background:linear-gradient(135deg,var(--primary-dark),var(--primary) 55%,var(--pink));color:#fff;border-radius:26px;padding:28px;margin-bottom:20px;position:relative;overflow:hidden}
+.hl h3{font-size:1.45rem;font-weight:900;margin-bottom:6px}
+.hl p{opacity:.94;font-weight:700;font-size:.98rem}
+
+/* ---------- THEME TOGGLE ---------- */
+.theme-toggle{
+  position:fixed;top:12px;right:16px;z-index:9999;
+  width:44px;height:44px;border-radius:15px;cursor:pointer;
+  border:2px solid var(--line);background:var(--card);color:var(--ink);
+  display:grid;place-items:center;font-size:1.15rem;line-height:1;
+  box-shadow:0 10px 28px -10px rgba(76,29,149,.45);
+  transition:transform .2s,border-color .2s;font-family:inherit;
+}
+.theme-toggle:hover{transform:translateY(-2px) rotate(-6deg)}
+.theme-toggle .ti{display:none}
+html[data-theme="light"] .theme-toggle .ti-dark{display:block}
+html[data-theme="dark"] .theme-toggle .ti-light{display:block}
+
+/* ---------- FIXED RAIL / BOTTOM DOCK (RELIABLE TELEPORT) ---------- */
+.rail{
+  position:fixed;
+  right:14px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:9999;
+  pointer-events:auto;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:10px 8px;
+  border-radius:99px;
+  background:var(--card);
+  border:2px solid var(--line);
+  box-shadow:0 14px 34px -12px rgba(26,19,51,.35);
+  touch-action:manipulation;
+}
+.rail-dot{
+  position:relative;
+  min-width:38px;
+  min-height:38px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:none;
+  background:transparent;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  font-family:inherit;
+  font-size:.86rem;
+  font-weight:900;
+  color:var(--muted);
+  transition:background .18s, color .18s, transform .15s;
+  cursor:pointer;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.rail-dot .rail-lbl{display:none;font-size:.66rem;line-height:1.1;margin-top:2px;font-weight:900}
+.rail-dot:hover,.rail-dot.on{
+  background:linear-gradient(135deg,var(--primary),var(--pink));
+  color:#fff;
+  box-shadow:0 6px 16px -4px rgba(124,58,237,.55);
+}
+.rail-dot::after{
+  content:attr(data-tip);position:absolute;right:calc(100% + 12px);top:50%;
+  transform:translateY(-50%) translateX(6px);
+  background:var(--ink);color:#fff;font-size:.75rem;font-weight:800;
+  padding:6px 11px;border-radius:10px;white-space:nowrap;pointer-events:none;
+  opacity:0;transition:.18s;
+}
+.rail-dot:hover::after{opacity:1;transform:translateY(-50%) translateX(0)}
+
+.auras{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.auras i{position:absolute;display:block;border-radius:50%;filter:blur(70px);opacity:.42}
+.auras i:nth-child(1){width:520px;height:520px;left:-160px;top:-120px;background:radial-gradient(circle,#ffd7a8,#ff9ecb 60%,transparent 70%);animation:aura1 22s ease-in-out infinite}
+.auras i:nth-child(2){width:460px;height:460px;right:-140px;top:35%;background:radial-gradient(circle,#c9b6ff,#8fd7ff 60%,transparent 70%);animation:aura2 26s ease-in-out infinite}
+.auras i:nth-child(3){width:420px;height:420px;left:38%;bottom:-160px;background:radial-gradient(circle,#b8f5d8,#ffe9a3 60%,transparent 70%);animation:aura1 30s ease-in-out infinite reverse}
+@keyframes aura1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(60px,50px,0) scale(1.12)}}
+@keyframes aura2{0%,100%{transform:translate3d(0,0,0) scale(1.05)}50%{transform:translate3d(-70px,40px,0) scale(.94)}}
+main,footer,header{position:relative;z-index:1}
+
+/* ---------- DARK THEME ---------- */
+html[data-theme="dark"]{
+  --ink:#f4f1fb;
+  --muted:#a8a3c2;
+  --primary:#a78bfa;
+  --primary-dark:#c9b8ff;
+  --pink:#f472b6;
+  --orange:#fb923c;
+  --wheat:#241d3b;
+  --wheat-border:#4b3d78;
+  --bg:#0f0c1b;
+  --bg2:#171230;
+  --card:#1a1530;
+  --card2:#221b3d;
+  --line:#2e2650;
+  --shadow:0 18px 44px -24px rgba(0,0,0,.9);
+  --outline:#0b0816;
+  color-scheme:dark;
+}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] nav{background:rgba(15,12,27,.82);border-bottom:1px solid rgba(167,139,250,.16)}
+html[data-theme="dark"] .logo{color:var(--ink)}
+html[data-theme="dark"] .hero{
+  background:
+    radial-gradient(900px 520px at 8% -12%,rgba(251,146,60,.16) 0%,transparent 62%),
+    radial-gradient(820px 520px at 96% -4%,rgba(244,114,182,.15) 0%,transparent 58%),
+    linear-gradient(180deg,#151027,#0f0c1b);
+}
+html[data-theme="dark"] .hero h1{color:#fdfbff}
+html[data-theme="dark"] .hero h1 .grad{background:linear-gradient(120deg,#fcd34d,#f472b6 55%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="dark"] .para-card,
+html[data-theme="dark"] .final-box{
+  background:linear-gradient(180deg,rgba(34,27,61,.94),rgba(26,21,48,.94));
+  border:1.5px solid rgba(109,89,170,.35);
+}
+html[data-theme="dark"] .para-art{background:radial-gradient(circle at 50% 45%,#221b3d,#171230 80%)}
+html[data-theme="dark"] .btn.ghost,
+html[data-theme="dark"] .badge,
+html[data-theme="dark"] .mode-btn{background:rgba(34,27,61,.95);color:#e9e2ff;border-color:rgba(167,139,250,.28)}
+html[data-theme="dark"] .sec-tag{background:rgba(167,139,250,.14);color:#c9b8ff;border:1px solid rgba(167,139,250,.24)}
+html[data-theme="dark"] .sec-head h2{background:linear-gradient(120deg,#fdfbff 25%,#c9b8ff 65%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="dark"] .opt{background:var(--card2);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .opt.correct{background:rgba(16,185,129,.18);border-color:#10b981;color:#6ee7b7}
+html[data-theme="dark"] .opt.wrong{background:rgba(239,68,68,.18);border-color:#ef4444;color:#fca5a5}
+html[data-theme="dark"] .sol-box.ok{background:rgba(16,185,129,.16);border-color:#10b981;color:#a7f3d0}
+html[data-theme="dark"] .sol-box.no{background:rgba(239,68,68,.16);border-color:#ef4444;color:#fecaca}
+html[data-theme="dark"] .rail{background:rgba(26,21,48,.96);border-color:rgba(167,139,250,.28)}
+html[data-theme="dark"] .rail-dot{color:#c9b8ff}
+html[data-theme="dark"] .rail-dot::after{background:#f4f1fb;color:#0f0c1b}
+html[data-theme="dark"] .theme-toggle{background:rgba(34,27,61,.95);border-color:rgba(167,139,250,.28)}
+html[data-theme="dark"] footer{background:#0a0814;color:#a8a3c2;border-top:1px solid rgba(167,139,250,.12)}
+
+footer{background:var(--ink);color:#c7c2e0;padding:38px 0;text-align:center;margin-top:24px}
+footer b{color:#fff}
+
+/* ---------- TABLET & MOBILE RESPONSIVE + BOTTOM BAR FIX ---------- */
+@media(max-width:900px){
+  .auras{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:22px}
+  .hero-visual{order:-1}
+  .para-top{grid-template-columns:1fr;gap:14px}
+  .para-card,.final-box{
+    background:var(--card);border:3px solid var(--outline);border-radius:26px;
+    box-shadow:0 8px 0 rgba(26,19,51,.14);backdrop-filter:none;padding:18px;
+  }
+  nav{background:rgba(255,255,255,.95);border-bottom:3px solid var(--outline);box-shadow:none}
+  .btn{border:3px solid var(--outline);box-shadow:0 5px 0 var(--outline);border-radius:18px}
+  .btn:hover{transform:none;box-shadow:0 5px 0 var(--outline)}
+  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--outline)}
+  .sec-head h2{background:none;-webkit-text-fill-color:currentColor;color:var(--ink)}
+  .hero h1 .grad{background:none;-webkit-text-fill-color:currentColor;color:var(--primary)}
+  .theme-toggle{border:2.5px solid var(--outline);box-shadow:0 3px 0 var(--outline);width:40px;height:40px;top:10px;right:12px}
+  .exam-term-pills{grid-template-columns:1fr}
+}
+
+@media(max-width:768px){
+  .opts{grid-template-columns:1fr}
+
+  /* Нижня панель навігації: поверх усього, без конфліктів з посиланнями та скролом */
+  .rail{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    top:auto;
+    transform:none !important;
+    width:100%;
+    z-index:9999;
+    flex-direction:row;
+    justify-content:space-around;
+    align-items:center;
+    gap:4px;
+    border-radius:20px 20px 0 0;
+    border:3px solid var(--outline);
+    border-bottom:none;
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow:0 -8px 24px rgba(26,19,51,.2);
+  }
+  .rail-dot{
+    flex:1;
+    width:auto;
+    min-width:38px;
+    height:46px;
+    border-radius:14px;
+    padding:4px 2px;
+    font-size:.95rem;
+  }
+  .rail-dot .rail-lbl{display:block}
+  .rail-dot::after{display:none !important}
+  body{padding-bottom:76px}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div class="auras" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<button class="theme-toggle" id="themeBtn" aria-label="Змінити тему" title="Світла / Темна тема">
+  <span class="ti ti-dark">🌙</span>
+  <span class="ti ti-light">☀️</span>
+</button>
+
+<!-- НИЖНЯ / БОКОВА ПАНЕЛЬ ТЕЛЕПОРТАЦІЇ ПО РОЗДІЛАХ -->
+<aside class="rail" id="topicRail" aria-label="Швидка навігація">
+  <button type="button" class="rail-dot on" data-target="top" data-tip="Початок">
+    <span>🚀</span>
+    <span class="rail-lbl">Старт</span>
+  </button>
+  <button type="button" class="rail-dot" data-target="sec-1" data-tip="§ 1–5">
+    <span>1</span>
+    <span class="rail-lbl">§ 1–5</span>
+  </button>
+  <button type="button" class="rail-dot" data-target="sec-2" data-tip="§ 6–13">
+    <span>2</span>
+    <span class="rail-lbl">§ 6–13</span>
+  </button>
+  <button type="button" class="rail-dot" data-target="sec-3" data-tip="§ 14–22">
+    <span>3</span>
+    <span class="rail-lbl">§ 14–22</span>
+  </button>
+  <button type="button" class="rail-dot" data-target="sec-4" data-tip="§ 23–28">
+    <span>4</span>
+    <span class="rail-lbl">§ 23–28</span>
+  </button>
+  <button type="button" class="rail-dot" data-target="marathon" data-tip="Марафон">
+    <span>♾️</span>
+    <span class="rail-lbl">Марафон</span>
+  </button>
+  <button type="button" class="rail-dot" data-target="exam" data-tip="Контрольна">
+    <span>🏆</span>
+    <span class="rail-lbl">Контр.</span>
+  </button>
+</aside>
+
+<!-- ЧИСТА ОРИГІНАЛЬНА ВЕРХНЯ ПАНЕЛЬ НАВІГАЦІЇ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="logo" data-target="top">
+      <span class="dot">⚛️</span>
+      <span>Фізика 7 клас</span>
+    </a>
+    <div class="nav-links" id="topNavLinks">
+      <a href="#sec-1" data-target="sec-1">§ 1–5</a>
+      <a href="#sec-2" data-target="sec-2">§ 6–13</a>
+      <a href="#sec-3" data-target="sec-3">§ 14–22</a>
+      <a href="#sec-4" data-target="sec-4">§ 23–28</a>
+      <a href="#marathon" data-target="marathon">Нескінченний марафон</a>
+      <a href="#exam" data-target="exam">Контрольна робота</a>
+    </div>
+  </div>
+</nav>
+
+<!-- 1. HERO -->
+<header class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge">🇺🇦 Бар'яхтар, Божинова, Довгий та ін. (2024) • 7 клас</div>
+      <h1>Параграф за параграфом — <span class="grad">і відразу тренажер!</span></h1>
+      <p class="hero-sub">
+        Короткий та зрозумілий розклад кожного параграфа (§ 1 – § 28), одразу під ним — <b>нескінченний тренажер</b> цієї теми, а в кінці — <b>нескінченний марафон</b> і <b>контрольна робота</b> за І семестр, ІІ семестр або за весь рік.
+      </p>
+      <div class="hero-actions">
+        <a href="#p-1" class="btn" data-target="p-1">📖 Почати з § 1</a>
+        <a href="#exam" class="btn ghost" data-target="exam">🏆 Контрольна робота</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><b id="statSolved">0</b><span>Розв'язано завдань</span></div>
+        <div class="fact"><b id="statStreak">0 🔥</b><span>Серія підряд</span></div>
+        <div class="fact"><b id="statStars">0 ⭐</b><span>Зірочок зібрано</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-bubble b1">v = l / t 🚀</div>
+      <div class="hero-bubble b2">F = m · g 🍎</div>
+      <svg width="290" height="290" viewBox="0 0 290 290" fill="none">
+        <circle cx="145" cy="145" r="122" fill="#FFF7E6" stroke="#1a1333" stroke-width="4"/>
+        <ellipse cx="145" cy="145" rx="102" ry="38" transform="rotate(-25 145 145)" stroke="#7c3aed" stroke-width="4" stroke-dasharray="9 7"/>
+        <ellipse cx="145" cy="145" rx="102" ry="38" transform="rotate(25 145 145)" stroke="#ec4899" stroke-width="4"/>
+        <g transform="translate(100, 48)">
+          <path d="M32 148 C23 172, 45 190, 45 190 C45 190, 67 172, 58 148 Z" fill="#f97316" stroke="#1a1333" stroke-width="4"/>
+          <path d="M21 112 L4 140 L23 138 Z" fill="#ec4899" stroke="#1a1333" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M69 112 L86 140 L67 138 Z" fill="#ec4899" stroke="#1a1333" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M45 10 C22 38, 20 94, 23 140 L67 140 C70 94, 68 38, 45 10 Z" fill="#ffffff" stroke="#1a1333" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M45 10 C33 24, 28 40, 25 54 L65 54 C62 40, 57 24, 45 10 Z" fill="#7c3aed" stroke="#1a1333" stroke-width="4"/>
+          <circle cx="45" cy="86" r="16" fill="#38bdf8" stroke="#1a1333" stroke-width="4"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<main id="mainStream">
+  <!-- ПОСЛІДОВНИЙ ПОТІК ПАРАГРАФІВ (§ 1 – § 28), МАРАФОН ТА КОНТРОЛЬНА -->
+</main>
+
+<footer>
+  <div class="container">
+    <p><b>Фізика. 7 клас</b> — лінійний конспект та нескінченні тренажери за підручником Бар'яхтар В. Г., Божинової Ф. Я., Довгого С. О. та ін. (2024).</p>
+  </div>
+</footer>
+
+<script>
+// ============================================================================
+// ДАНІ ВСІХ 28 ПАРАГРАФІВ ПІДРУЧНИКА «ФІЗИКА. 7 КЛАС» (2024)
+// ============================================================================
+const SECTIONS = [
+  { id: 1, anchor: "sec-1", tag: "Розділ 1 • § 1 – § 5", title: "Пізнання природи та будова речовини" },
+  { id: 2, anchor: "sec-2", tag: "Розділ 2 • § 6 – § 13", title: "Механічний рух" },
+  { id: 3, anchor: "sec-3", tag: "Розділ 3 • § 14 – § 22", title: "Взаємодія тіл. Сили. Тиск рідин і газів" },
+  { id: 4, anchor: "sec-4", tag: "Розділ 4 • § 23 – § 28", title: "Механічна робота та енергія. Прості механізми" }
+];
+
+const PARAGRAPHS = [
+  { id: 1, sec: 1, num: "§ 1", title: "Фізика — наука про природу. Фізичні тіла та фізичні явища", art: "atom",
+    story: [
+      "Фізика вивчає природу та найзагальніші закономірності, за якими вона живе: рух тіл, нагрівання, світло, звук і електрику.",
+      "Будь-який предмет навколо нас — це <b>фізичне тіло</b>, а матеріал, з якого він зроблений, — <b>речовина</b>. Зміни з тілами без утворення нових речовин називають <b>фізичними явищами</b>."
+    ],
+    formula: "Тіло (м'яч) • Речовина (гума) • Явище (відскок)"
+  },
+  { id: 2, sec: 1, num: "§ 2", title: "Наукові методи вивчення природи. Українські фізики", art: "rocket",
+    story: [
+      "Щоб пізнати природу, вчені роблять <b>спостереження</b> (просто стежать за явищем) і ставлять <b>експерименти</b> (досліджують явище в заданих умовах).",
+      "Шлях відкриття: <b>спостереження → гіпотеза → експеримент → закон</b>. Українські фізики Іван Пулюй, Юрій Кондратюк і Сергій Корольов зробили величезний внесок у науку й космонавтику."
+    ],
+    formula: "Спостереження → Гіпотеза → Експеримент → Висновок"
+  },
+  { id: 3, sec: 1, num: "§ 3", title: "Фізичні величини. Вимірювання. Система одиниць СІ", art: "ruler",
+    story: [
+      "Те, що можна виміряти й записати числом з одиницею, називають <b>фізичною величиною</b> (довжина, час, маса).",
+      "У Міжнародній системі <b>СІ</b> основні одиниці: довжина — <b>1 м</b>, час — <b>1 с</b>, маса — <b>1 кг</b>. Префікс <b>кіло-</b> означає ×1000, <b>санти-</b> — ×0,01, <b>мілі-</b> — ×0,001."
+    ],
+    formula: "[l] = 1 м • [t] = 1 с • [m] = 1 кг • 1 км = 1000 м"
+  },
+  { id: 4, sec: 1, num: "§ 4", title: "Вимірювальні прилади. Ціна поділки шкали", art: "beaker",
+    story: [
+      "Щоб правильно зняти покази приладу, спочатку знаходять його <b>ціну поділки (C)</b> — скільки одиниць містить одна найменша поділка.",
+      "Візьми два сусідні підписані штрихи, від більшого відніми менше і поділи на кількість поділок між ними. Що менша ціна поділки, то точніший прилад!"
+    ],
+    formula: "C = (A₂ − A₁) / N"
+  },
+  { id: 5, sec: 1, num: "§ 5", title: "Будова речовини. Молекули та атоми. Дифузія", art: "atom",
+    story: [
+      "Усі речовини складаються з найдрібніших частинок — <b>молекул</b> та <b>атомів</b>, між якими є проміжки. Частинки постійно хаотично рухаються і взаємодіють.",
+      "Взаємне проникнення молекул однієї речовини між молекулами іншої називають <b>дифузією</b>. Що вища температура, то швидше рухаються молекули й швидше йде дифузія."
+    ],
+    formula: "T ↑ → швидкість молекул ↑ → дифузія ↑"
+  },
+  { id: 6, sec: 2, num: "§ 6", title: "Механічний рух. Відносність руху. Система відліку", art: "rocket",
+    story: [
+      "Зміну положення тіла в просторі з часом відносно інших тіл називають <b>механічним рухом</b>. Один і той самий рух може виглядати по-різному залежно від обраного тіла відліку.",
+      "<b>Система відліку</b> включає тіло відліку, систему координат і прилад для відліку часу. Якщо розміри тіла неважливі в задачі, його вважають <b>матеріальною точкою</b>."
+    ],
+    formula: "Система відліку = Тіло відліку + Координати + Годинник"
+  },
+  { id: 7, sec: 2, num: "§ 7", title: "Траєкторія руху. Шлях і переміщення", art: "rocket",
+    story: [
+      "Уявна лінія, по якій рухається тіло, — це <b>траєкторія</b>. Довжина траєкторії — <b>шлях (l)</b>, а напрямлений відрізок від початку до кінця руху — <b>переміщення (s)</b>.",
+      "Шлях завжди невід'ємний і часто більший за модуль переміщення. Якщо тіло повернулося в початкову точку, переміщення дорівнює <b>0</b>, а шлях — більший за нуль."
+    ],
+    formula: "[l] = 1 м • [s] = 1 м • l ≥ s"
+  },
+  { id: 8, sec: 2, num: "§ 8", title: "Рівномірний прямолінійний рух. Швидкість руху", art: "rocket",
+    story: [
+      "Під час <b>рівномірного руху</b> тіло за будь-які однакові проміжки часу долає однаковий шлях. <b>Швидкість (v)</b> показує, який шлях тіло проходить за 1 секунду.",
+      "Щоб перевести швидкість із <b>км/год у м/с</b>, поділи її на <b>3,6</b> (наприклад, 36 км/год = 10 м/с)."
+    ],
+    formula: "v = l / t • l = v · t • t = l / v • [v] = 1 м/с"
+  },
+  { id: 9, sec: 2, num: "§ 9", title: "Графіки рівномірного прямолінійного руху", art: "ruler",
+    story: [
+      "Графік залежності шляху <b>l(t)</b> для рівномірного руху — пряма лінія, що виходить з початку координат. Що більша швидкість, то крутіше йде пряма вгору.",
+      "Графік швидкості <b>v(t)</b> — горизонтальна пряма. Площа прямокутника під графіком швидкості чисельно дорівнює пройденому шляху: <b>l = v · t</b>."
+    ],
+    formula: "l = S_прямокутника = v · t"
+  },
+  { id: 10, sec: 2, num: "§ 10", title: "Нерівномірний рух. Середня швидкість", art: "rocket",
+    story: [
+      "У реальному житті рух найчастіше <b>нерівномірний</b>: швидкість змінюється, бувають зупинки. Для оцінки такого руху вводять <b>середню швидкість</b>.",
+      "Середня швидкість дорівнює відношенню <b>всього пройденого шляху</b> до <b>всього часу руху</b> (включно з часом зупинок)."
+    ],
+    formula: "v_сер = l_заг / t_заг = (l₁ + l₂ + ...) / (t₁ + t₂ + ...)"
+  },
+  { id: 11, sec: 2, num: "§ 11", title: "Рівномірний рух по колу. Період і обертова частота", art: "atom",
+    story: [
+      "Час одного повного оберту тіла по колу називають <b>періодом обертання (T)</b>, а кількість обертів за 1 секунду — <b>обертовою частотою (n)</b>.",
+      "Період і частота — взаємно обернені величини: що більша частота, то менший час одного оберту."
+    ],
+    formula: "T = t / N • n = N / t • T = 1 / n • [T] = 1 с, [n] = 1 с⁻¹"
+  },
+  { id: 12, sec: 2, num: "§ 12", title: "Коливальний рух. Амплітуда, період і частота коливань", art: "spring",
+    story: [
+      "Повторюваний рух туди-сюди поблизу положення рівноваги — це <b>коливальний рух</b>. Найбільше відхилення від положення рівноваги називають <b>амплітудою (A)</b>.",
+      "За одне повне коливання тіло проходить шлях, рівний чотирьом амплітудам (<b>4A</b>). Частоту коливань у СІ вимірюють у <b>герцах (1 Гц = 1 с⁻¹)</b>."
+    ],
+    formula: "l₁ = 4 · A • ν = N / t • [ν] = 1 Гц"
+  },
+  { id: 13, sec: 2, num: "§ 13", title: "Явище інерції. Інертність тіла. Маса тіла", art: "scale",
+    story: [
+      "Здатність тіла зберігати свою швидкість за відсутності дії інших тіл або при їхній компенсації називають <b>інерцією</b>.",
+      "Властивість тіла чинити опір зміні швидкості — це <b>інертність</b>. Її кількісною мірою є <b>маса (m)</b>: що більша маса, то важче змінити швидкість тіла."
+    ],
+    formula: "[m] = 1 кг • m₁ / m₂ = v₂ / v₁"
+  },
+  { id: 14, sec: 3, num: "§ 14", title: "Густина речовини", art: "scale",
+    story: [
+      "<b>Густина (ρ)</b> показує масу одиниці об'єму речовини (масу 1 м³). У СІ густину вимірюють у <b>кг/м³</b>.",
+      "Щоб перевести <b>г/см³ у кг/м³</b>, помнож на <b>1000</b> (наприклад, густина води 1 г/см³ = 1000 кг/м³)."
+    ],
+    formula: "ρ = m / V • m = ρ · V • V = m / ρ • [ρ] = 1 кг/м³"
+  },
+  { id: 15, sec: 3, num: "§ 15", title: "Сила — міра взаємодії. Додавання сил. Рівнодійна", art: "magnet",
+    story: [
+      "<b>Сила (F)</b> — міра взаємодії тіл; вона має модуль, напрямок і точку прикладання. Одиниця сили в СІ — <b>ньютон (1 Н)</b>.",
+      "Силу, яка діє так само, як кілька сил разом, називають <b>рівнодійною (R)</b>: уздовж однієї прямої сили в один бік додаються, а в протилежні — віднімаються."
+    ],
+    formula: "[F] = 1 Н • R = F₁ + F₂ (в один бік) • R = |F₁ − F₂| (у різні боки)"
+  },
+  { id: 16, sec: 3, num: "§ 16", title: "Сила пружності. Закон Гука. Динамометри", art: "spring",
+    story: [
+      "Під час деформації тіла виникає <b>сила пружності</b>, напрямлена проти зміщення частинок тіла.",
+      "За <b>законом Гука</b> у разі малих пружних деформацій сила пружності прямо пропорційна видовженню x: <b>F_пруж = k · x</b>, де <b>k</b> — жорсткість пружини ([k] = 1 Н/м)."
+    ],
+    formula: "F_пруж = k · x • [k] = 1 Н/м"
+  },
+  { id: 17, sec: 3, num: "§ 17", title: "Сила тяжіння. Вага тіла. Невагомість", art: "planet",
+    story: [
+      "<b>Сила тяжіння</b> притягує тіла до Землі: <b>F_тяж = m · g</b>, де <b>g ≈ 9,8 Н/кг</b> (у шкільних задачах часто беруть <b>10 Н/кг</b>).",
+      "<b>Вага тіла (P)</b> — це сила, з якою тіло тисне на опору або розтягує підвіс. Коли тіло не тисне на опору (наприклад, під час стрибка чи на орбіті), настає <b>невагомість (P = 0)</b>."
+    ],
+    formula: "F_тяж = m · g • g ≈ 10 Н/кг • [P] = 1 Н"
+  },
+  { id: 18, sec: 3, num: "§ 18", title: "Тертя. Сила тертя. Коефіцієнт тертя ковзання", art: "magnet",
+    story: [
+      "<b>Сила тертя</b> виникає при дотику поверхонь і спрямована проти руху. Розрізняють тертя спокою, ковзання та кочення.",
+      "Сила тертя ковзання <b>F_тертя = μ · N</b> залежить від коефіцієнта тертя μ та сили реакції опори N (на горизонтальній опорі N = m · g)."
+    ],
+    formula: "F_тертя = μ · N • F_тертя_кочення ≪ F_тертя_ковзання"
+  },
+  { id: 19, sec: 3, num: "§ 19", title: "Тиск твердих тіл на поверхню. Сила тиску", art: "scale",
+    story: [
+      "<b>Тиск (p)</b> дорівнює відношенню перпендикулярної сили F до площі S поверхні, на яку вона діє. У СІ тиск вимірюють у <b>паскалях (1 Па = 1 Н/м²)</b>.",
+      "Щоб зменшити тиск, збільшують площу опори (широкі лижі), а щоб збільшити — зменшують площу (гостре лезо)."
+    ],
+    formula: "p = F / S • F = p · S • [p] = 1 Па = 1 Н/м²"
+  },
+  { id: 20, sec: 3, num: "§ 20", title: "Тиск газів і рідин. Закон Паскаля. Гідравлічний прес", art: "beaker",
+    story: [
+      "За <b>законом Паскаля</b> тиск на нерухому рідину або газ передається однаково в усіх напрямках.",
+      "На цьому працює <b>гідравлічний прес</b>: у скільки разів площа великого поршня більша за площу малого, у стільки ж разів більша сила на ньому."
+    ],
+    formula: "F₂ / F₁ = S₂ / S₁"
+  },
+  { id: 21, sec: 3, num: "§ 21", title: "Гідростатичний тиск. Сполучені посудини", art: "beaker",
+    story: [
+      "Стовп рідини висотою h і густиною ρ створює <b>гідростатичний тиск p = ρ · g · h</b>. Він не залежить від форми посудини — лише від густини рідини та глибини.",
+      "У відкритих <b>сполучених посудинах</b> однорідна рідина встановлюється на однаковому рівні."
+    ],
+    formula: "p = ρ · g · h"
+  },
+  { id: 22, sec: 3, num: "§ 22", title: "Атмосферний тиск. Вимірювання атмосферного тиску", art: "planet",
+    story: [
+      "Повітряна оболонка Землі створює <b>атмосферний тиск</b>. Нормальний атмосферний тиск становить <b>760 мм рт. ст. ≈ 101 325 Па</b>.",
+      "З підйомом угору атмосферний тиск зменшується. Для його вимірювання використовують барометри."
+    ],
+    formula: "p_норм = 760 мм рт. ст. ≈ 101 325 Па"
+  },
+  { id: 23, sec: 4, num: "§ 23", title: "Виштовхувальна сила. Закон Архімеда. Плавання тіл", art: "beaker",
+    story: [
+      "На тіло, занурене в рідину чи газ, діє виштовхувальна <b>сила Архімеда</b>, напрямлена вгору і рівна вазі витісненої рідини чи газу: <b>F_арх = ρ_р · g · V_зан</b>.",
+      "Якщо густина тіла менша за густину рідини — тіло спливає; якщо більша — тоне; якщо рівна — плаває всередині рідини."
+    ],
+    formula: "F_арх = ρ_р · g · V_зан"
+  },
+  { id: 24, sec: 4, num: "§ 24", title: "Механічна робота", art: "rocket",
+    story: [
+      "<b>Механічна робота (A)</b> виконується, коли на тіло діє сила і воно переміщується. Якщо сила напрямлена вздовж руху, <b>A = F · l</b>. Одиниця роботи в СІ — <b>джоуль (1 Дж = 1 Н · м)</b>.",
+      "Якщо тіло не рухається (l = 0) або сила перпендикулярна до напрямку руху, механічна робота дорівнює нулю."
+    ],
+    formula: "A = F · l • [A] = 1 Дж = 1 Н · м"
+  },
+  { id: 25, sec: 4, num: "§ 25", title: "Потужність", art: "rocket",
+    story: [
+      "<b>Потужність (N)</b> показує, як швидко виконується робота: <b>N = A / t</b>. У СІ потужність вимірюють у <b>ватах (1 Вт = 1 Дж/с)</b>.",
+      "1 кВт = 1000 Вт, 1 МВт = 1 000 000 Вт. Під час рівномірного руху потужність також можна знайти як <b>N = F · v</b>."
+    ],
+    formula: "N = A / t • N = F · v • [N] = 1 Вт = 1 Дж/с"
+  },
+  { id: 26, sec: 4, num: "§ 26", title: "Механічна енергія. Кінетична та потенціальна енергія", art: "spring",
+    story: [
+      "<b>Енергія (E)</b> — це фізична величина, яка характеризує здатність тіла виконати роботу ([E] = 1 Дж).",
+      "Рухоме тіло має <b>кінетичну енергію E_k = m · v² / 2</b>, а підняте над Землею (або деформоване) — <b>потенціальну енергію E_p = m · g · h</b>."
+    ],
+    formula: "E_k = (m · v²) / 2 • E_p = m · g · h • [E] = 1 Дж"
+  },
+  { id: 27, sec: 4, num: "§ 27", title: "Закон збереження і перетворення механічної енергії", art: "planet",
+    story: [
+      "Під час руху потенціальна та кінетична енергії можуть переходити одна в одну (наприклад, під час падіння м'яча потенціальна зменшується, а кінетична зростає).",
+      "Якщо тертя та опір повітря нехтовно малі, повна механічна енергія замкненої системи зберігається: <b>E_k + E_p = const</b>."
+    ],
+    formula: "E = E_k + E_p = const (без тертя)"
+  },
+  { id: 28, sec: 4, num: "§ 28", title: "Прості механізми. Важіль. Блоки. ККД", art: "lever",
+    story: [
+      "Прості механізми (важіль, блоки, похила площина) допомагають виграти в силі, але за «золотим правилом механіки» не дають виграшу в роботі.",
+      "<b>Умова рівноваги важеля:</b> <b>F₁ · d₁ = F₂ · d₂</b>. Коефіцієнт корисної дії <b>η = (A_кор / A_повн) · 100%</b> показує частку корисної роботи."
+    ],
+    formula: "F₁ · d₁ = F₂ · d₂ • η = (A_кор / A_повн) · 100%"
+  }
+];
+
+// ============================================================================
+// ВЕКТОРНІ SVG-ІЛЮСТРАЦІЇ ДЛЯ ПАРАГРАФІВ
+// ============================================================================
+function getParaArtSvg(type) {
+  const map = {
+    atom: `<svg width="145" height="145" viewBox="0 0 160 160" fill="none">
+      <ellipse cx="80" cy="80" rx="58" ry="22" transform="rotate(-28 80 80)" stroke="#7c3aed" stroke-width="3.5"/>
+      <ellipse cx="80" cy="80" rx="58" ry="22" transform="rotate(28 80 80)" stroke="#ec4899" stroke-width="3.5"/>
+      <circle cx="80" cy="80" r="16" fill="#fbbf24" stroke="#1a1333" stroke-width="3.5"/>
+      <circle cx="34" cy="56" r="7" fill="#10b981" stroke="#1a1333" stroke-width="2.5"/>
+    </svg>`,
+    rocket: `<svg width="145" height="145" viewBox="0 0 160 160" fill="none">
+      <path d="M68 106 C62 124, 80 136, 80 136 C80 136, 98 124, 92 106 Z" fill="#f97316" stroke="#1a1333" stroke-width="3.5"/>
+      <path d="M58 80 L44 102 L60 100 Z" fill="#ec4899" stroke="#1a1333" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M102 80 L116 102 L100 100 Z" fill="#ec4899" stroke="#1a1333" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M80 18 C62 40, 60 82, 63 106 L97 106 C100 82, 98 40, 80 18 Z" fill="#fff" stroke="#1a1333" stroke-width="3.5"/>
+      <circle cx="80" cy="68" r="12" fill="#38bdf8" stroke="#1a1333" stroke-width="3.5"/>
+    </svg>`,
+    ruler: `<svg width="145" height="145" viewBox="0 0 160 160" fill="none">
+      <g transform="rotate(-20 80 80)">
+        <rect x="20" y="58" width="120" height="44" rx="10" fill="#fbbf24" stroke="#1a1333" stroke-width="3.5"/>
+        <line x1="40" y1="58" x2="40" y2="78" stroke="#1a1333" stroke-width="3"/>
+        <line x1="60" y1="58" x2="60" y2="72" stroke="#1a1333" stroke-width="3"/>
+        <line x1="80" y1="58" x2="80" y2="78" stroke="#1a1333" stroke-width="3"/>
+        <line x1="100" y1="58" x2="100" y2="72" stroke="#1a1333" stroke-width="3"/>
+        <line x1="120" y1="58" x2="120" y2="78" stroke="#1a1333" stroke-width="3"/>
+      </g>
+    </svg>`,
+    beaker: `<svg width="145" height="145" viewBox="0 0 160 160" fill="none">
+      <rect x="48" y="28" width="64" height="104" rx="12" fill="#fff" stroke="#1a1333" stroke-width="3.5"/>
+      <rect x="50" y="76" width="60" height="54" rx="8" fill="#38bdf8"/>
+      <line x1="50" y1="54" x2="68" y2="54" stroke="#1a1333" stroke-width="3"/>
+      <line x1="50" y1="76" x2="72" y2="76" stroke="#1a1333" stroke-width="3"/>
+      <line x1="50" y1="98" x2="68" y2="98" stroke="#1a1333" stroke-width="3"/>
+    </svg>`,
+    spring: `<svg width="145" height="145" viewBox="0 0 160 160" fill="none">
+      <rect x="50" y="22" width="60" height="12" rx="6" fill="#7c3aed" stroke="#1a1333" stroke-width="3"/>
+      <path d="M80 34 L60 46 L100 58 L60 70 L100 82 L80 94" stroke="#1a1333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="58" y="94" width="44" height="36" rx="10" fill="#ec4899" stroke="#1a1333" stroke-width="3.5"/>
+    </svg>`,
+    scale: `<svg width="145" height="145" viewBox="0 0 160 160" fill="none">
+      <path d="M54 132 L106 132 L94 116 L66 116 Z" fill="#7c3aed" stroke="#1a1333" stroke-width="3"/>
+      <line x1="80" y1="46" x2="80" y2="116" stroke="#1a1333" stroke-width="4"/>
+      <line x1="34" y1="56" x2="126" y2="56" stroke="#1a1333" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="38" cy="82" r="14" fill="#fbbf24" stroke="#1a1333" stroke-width="3"/>
+      <circle cx="122" cy="82" r="14" fill="#10b981" stroke="#1a1333" stroke-width="3"/>
+    </svg>`,
+    magnet: `<svg width="145" height="145" viewBox="0 0 160 160" fill="none">
+      <path d="M46 42 L46 88 C46 110 61 124 80 124 C99 124 114 110 114 88 L114 42 L94 42 L94 86 C94 97 88 104 80 104 C72 104 66 97 66 86 L66 42 Z" fill="#ef4444" stroke="#1a1333" stroke-width="3.5"/>
+      <path d="M80 124 C99 124 114 110 114 88 L114 42 L94 42 L94 86 C94 97 88 104 80 104 Z" fill="#0ea5e9" stroke="#1a1333" stroke-width="3.5"/>
+    </svg>`,
+    planet: `<svg width="145" height="145" viewBox="0 0 160 160" fill="none">
+      <circle cx="80" cy="80" r="36" fill="#38bdf8" stroke="#1a1333" stroke-width="3.5"/>
+      <ellipse cx="80" cy="80" rx="62" ry="15" transform="rotate(-18 80 80)" stroke="#fbbf24" stroke-width="4"/>
+    </svg>`,
+    lever: `<svg width="145" height="145" viewBox="0 0 160 160" fill="none">
+      <polygon points="80,82 62,122 98,122" fill="#7c3aed" stroke="#1a1333" stroke-width="3.5" stroke-linejoin="round"/>
+      <rect x="22" y="72" width="116" height="11" rx="5.5" fill="#fbbf24" stroke="#1a1333" stroke-width="3.5"/>
+      <rect x="30" y="46" width="24" height="26" rx="6" fill="#ec4899" stroke="#1a1333" stroke-width="3"/>
+      <rect x="106" y="50" width="22" height="22" rx="6" fill="#10b981" stroke="#1a1333" stroke-width="3"/>
+    </svg>`
+  };
+  return map[type] || map.atom;
+}
+
+// ============================================================================
+// ПРОЦЕДУРНИЙ ГЕНЕРАТОР НЕСКІНЧЕННИХ ЗАДАЧ ДЛЯ КОЖНОГО ПАРАГРАФА (§ 1 – § 28)
+// ============================================================================
+const rnd = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+
+function createTask(paraId) {
+  switch (paraId) {
+    case 1: {
+      const items = [
+        { name: "Крапля роси", kind: "Фізичне тіло", exp: "Крапля роси має форму та об'єм — це фізичне тіло." },
+        { name: "Залізний цвях", kind: "Фізичне тіло", exp: "Цвях — конкретний предмет (фізичне тіло), зроблений із заліза." },
+        { name: "Мідь", kind: "Речовина", exp: "Мідь — це речовина (метал), з якої виготовляють тіла." },
+        { name: "Вода", kind: "Речовина", exp: "Вода — це речовина." },
+        { name: "Танення льоду", kind: "Фізичне явище", exp: "Танення — зміна стану речовини без утворення нової речовини (теплове явище)." },
+        { name: "Грім під час грози", kind: "Фізичне явище", exp: "Грім — це звукове фізичне явище." }
+      ];
+      const it = pick(items);
+      const opts = shuffle(["Фізичне тіло", "Речовина", "Фізичне явище", "Прилад"]);
+      return { paraId, category: "theory", q: `Що таке: «${it.name}»?`, type: "choice", opts, ansIdx: opts.indexOf(it.kind), exp: it.exp };
+    }
+    case 2: {
+      const bank = [
+        { q: "Учень нагріває воду й вимірює час до закипання за різних умов. Який це метод?", ans: "Експеримент", wrong: ["Спостереження", "Зважування", "Окомір"], exp: "Учень сам змінює умови й досліджує явище — це експеримент." },
+        { q: "Учень просто спостерігає за рухом хмар на небі, не втручаючись. Який це метод?", ans: "Спостереження", wrong: ["Експеримент", "Моделювання", "Вимірювання"], exp: "Спостереження відбувається без втручання в перебіг явища." },
+        { q: "Хто з видатних українських учених розрахував трасу польоту на Місяць?", ans: "Юрій Кондратюк", wrong: ["Іван Пулюй", "Сергій Корольов", "Борис Патон"], exp: "Юрій Кондратюк обґрунтував схему польоту на Місяць з виходом на орбіту." }
+      ];
+      const b = pick(bank);
+      const opts = shuffle([b.ans, ...b.wrong]);
+      return { paraId, category: "theory", q: b.q, type: "choice", opts, ansIdx: opts.indexOf(b.ans), exp: b.exp };
+    }
+    case 3: {
+      const km = rnd(2, 25);
+      return { paraId, category: "calc", q: `Переведи відстань ${km} км в основну одиницю СІ (метри):`, type: "num", ans: km * 1000, tol: 0.1, unit: "м", exp: `${km} км = ${km} · 1000 м = ${km * 1000} м.` };
+    }
+    case 4: {
+      const a1 = pick([10, 20, 40, 50]);
+      const step = pick([10, 20, 50]);
+      const a2 = a1 + step;
+      const n = pick([2, 4, 5, 10]);
+      const c = step / n;
+      const k = rnd(1, n - 1);
+      const vol = a1 + k * c;
+      return { paraId, category: "calc", q: `На шкалі між ${a1} мл і ${a2} мл є ${n} поділок. Рівень води на ${k} поділок вище за ${a1} мл. Скільки мл води?`, type: "num", ans: vol, tol: 0.05, unit: "мл", exp: `Ціна поділки C = (${a2}−${a1})/${n} = ${c} мл. Об'єм V = ${a1} + ${k}·${c} = ${vol} мл.` };
+    }
+    case 5: {
+      const qs = [
+        { q: "Чому в теплій воді цукор розчиняється швидше, ніж у холодній?", ans: "Молекули рухаються швидше й дифузія йде швидше", wrong: ["Вода стає важчою", "Цукор зменшується в об'ємі", "Зникає тяжіння"], exp: "З підвищенням температури тепловий рух частинок пришвидшується." },
+        { q: "У якому стані речовини дифузія відбувається найшвидше?", ans: "У газах", wrong: ["У твердих тілах", "У рідинах", "Однаково в усіх"], exp: "У газах найбільші проміжки між молекулами та найшвидший їхній рух." }
+      ];
+      const item = pick(qs);
+      const opts = shuffle([item.ans, ...item.wrong]);
+      return { paraId, category: "theory", q: item.q, type: "choice", opts, ansIdx: opts.indexOf(item.ans), exp: item.exp };
+    }
+    case 6: {
+      const qs = [
+        { q: "Пасажир сидить у кріслі потяга, що їде. Відносно якого тіла він нерухомий?", ans: "Відносно крісла потяга", wrong: ["Відносно перону", "Відносно дерев", "Відносно лінії електропередач"], exp: "Положення пасажира відносно його крісла не змінюється." },
+        { q: "Що входить до системи відліку?", ans: "Тіло відліку, система координат і прилад для відліку часу", wrong: ["Лише годинник", "Лише лінійка і ваги", "Лише Земля"], exp: "Система відліку — це сукупність тіла відліку, системи координат і годинника." }
+      ];
+      const item = pick(qs);
+      const opts = shuffle([item.ans, ...item.wrong]);
+      return { paraId, category: "theory", q: item.q, type: "choice", opts, ansIdx: opts.indexOf(item.ans), exp: item.exp };
+    }
+    case 7: {
+      const a = rnd(2, 12);
+      const b = rnd(2, 12);
+      return { paraId, category: "calc", q: `Учень пройшов ${a} км на схід і ще ${b} км на схід. Який шлях він подолав?`, type: "num", ans: a + b, tol: 0.05, unit: "км", exp: `Шлях дорівнює сумі ділянок: l = ${a} + ${b} = ${a + b} км.` };
+    }
+    case 8: {
+      const v = rnd(4, 25);
+      const t = rnd(5, 30);
+      return { paraId, category: "calc", q: `Тіло рухається рівномірно зі швидкістю ${v} м/с протягом ${t} с. Який шлях воно пройде?`, type: "num", ans: v * t, tol: 0.1, unit: "м", exp: `За формулою l = v · t маємо: l = ${v} · ${t} = ${v * t} м.` };
+    }
+    case 9: {
+      const v = rnd(3, 15);
+      const t = rnd(4, 20);
+      return { paraId, category: "calc", q: `На графіку швидкості v(t) пряма проходить на висоті ${v} м/с. Який шлях пройде тіло за ${t} с?`, type: "num", ans: v * t, tol: 0.1, unit: "м", exp: `Площа прямокутника під графіком: l = v · t = ${v} · ${t} = ${v * t} м.` };
+    }
+    case 10: {
+      const l1 = rnd(20, 60);
+      const l2 = rnd(20, 60);
+      const t = rnd(2, 5);
+      const avg = Number(((l1 + l2) / t).toFixed(1));
+      return { paraId, category: "calc", q: `Автомобіль проїхав ${l1} км і ще ${l2} км, витративши на весь шлях ${t} год. Яка його середня швидкість (округли до десятих)?`, type: "num", ans: avg, tol: 0.15, unit: "км/год", exp: `v_сер = (${l1} + ${l2}) / ${t} = ${(l1 + l2) / t} ≈ ${avg} км/год.` };
+    }
+    case 11: {
+      const n = pick([2, 4, 5, 10, 20]);
+      const t = pick([10, 20, 30]);
+      return { paraId, category: "calc", q: `Колесо зробило ${n * t} обертів за ${t} с. Яка обертова частота колеса (у об/с)?`, type: "num", ans: n, tol: 0.05, unit: "об/с", exp: `Обертова частота n = N / t = ${n * t} / ${t} = ${n} об/с.` };
+    }
+    case 12: {
+      const a = rnd(3, 20);
+      const k = rnd(2, 6);
+      return { paraId, category: "calc", q: `Амплітуда коливань тягарця ${a} см. Який шлях він пройде за ${k} повних коливань?`, type: "num", ans: 4 * a * k, tol: 0.1, unit: "см", exp: `1 коливання = 4·${a} = ${4 * a} см. За ${k} коливань: ${k} · ${4 * a} = ${4 * a * k} см.` };
+    }
+    case 13: {
+      const m = rnd(3, 40);
+      const mult = pick([2, 3, 4]);
+      return { paraId, category: "calc", q: `Перший візок має масу ${m} кг, а другий у ${mult} рази важчий. Яка маса другого візка?`, type: "num", ans: m * mult, tol: 0.1, unit: "кг", exp: `Маса другого візка більша у ${mult} рази: m₂ = ${m} · ${mult} = ${m * mult} кг.` };
+    }
+    case 14: {
+      const rho = pick([800, 900, 1000, 2700, 7800]);
+      const v = pick([0.01, 0.02, 0.05, 0.1]);
+      return { paraId, category: "calc", q: `Визнач масу тіла густиною ${rho} кг/м³ та об'ємом ${v} м³:`, type: "num", ans: Number((rho * v).toFixed(2)), tol: 0.2, unit: "кг", exp: `m = ρ · V = ${rho} · ${v} = ${Number((rho * v).toFixed(2))} кг.` };
+    }
+    case 15: {
+      const f1 = rnd(15, 100);
+      const f2 = rnd(10, 80);
+      const same = Math.random() > 0.5;
+      return { paraId, category: "calc", q: same ? `Дві сили ${f1} Н і ${f2} Н напрямлені в один бік. Чому дорівнює рівнодійна?` : `Дві сили ${f1} Н і ${f2} Н напрямлені в протилежні боки. Чому дорівнює рівнодійна?`, type: "num", ans: same ? f1 + f2 : Math.abs(f1 - f2), tol: 0.1, unit: "Н", exp: same ? `R = ${f1} + ${f2} = ${f1 + f2} Н.` : `R = |${f1} − ${f2}| = ${Math.abs(f1 - f2)} Н.` };
+    }
+    case 16: {
+      const k = pick([100, 200, 300, 400, 500]);
+      const xCm = rnd(2, 10);
+      return { paraId, category: "calc", q: `Пружину жорсткістю ${k} Н/м розтягнули на ${xCm} см (${(xCm / 100).toFixed(2)} м). Яка сила пружності виникла?`, type: "num", ans: Number((k * xCm / 100).toFixed(2)), tol: 0.1, unit: "Н", exp: `F_пруж = k · x = ${k} · ${(xCm / 100).toFixed(2)} = ${Number((k * xCm / 100).toFixed(2))} Н.` };
+    }
+    case 17: {
+      const m = rnd(2, 30);
+      return { paraId, category: "calc", q: `Яка сила тяжіння діє на тіло масою ${m} кг? (Вважати g = 10 Н/кг)`, type: "num", ans: m * 10, tol: 0.2, unit: "Н", exp: `F_тяж = m · g = ${m} · 10 = ${m * 10} Н.` };
+    }
+    case 18: {
+      const m = rnd(2, 15);
+      const mu = pick([0.1, 0.2, 0.3, 0.4]);
+      const ans = Number((mu * m * 10).toFixed(1));
+      return { paraId, category: "calc", q: `Тіло масою ${m} кг ковзає по горизонтальній поверхні з коефіцієнтом тертя μ = ${mu}. Знайди силу тертя (g = 10 Н/кг):`, type: "num", ans, tol: 0.1, unit: "Н", exp: `F_тертя = μ · m · g = ${mu} · ${m} · 10 = ${ans} Н.` };
+    }
+    case 19: {
+      const p = rnd(200, 2000);
+      const s = pick([0.1, 0.2, 0.5, 2]);
+      return { paraId, category: "calc", q: `На площу ${s} м² діє сила ${p * s} Н. Який тиск створює ця сила?`, type: "num", ans: p, tol: 0.5, unit: "Па", exp: `p = F / S = ${p * s} / ${s} = ${p} Па.` };
+    }
+    case 20: {
+      const ratio = pick([4, 5, 10, 20]);
+      const f1 = rnd(15, 80);
+      return { paraId, category: "calc", q: `Великий поршень гідравлічного преса у ${ratio} разів більший за малий. До малого приклали ${f1} Н. Яка сила на великому поршні?`, type: "num", ans: f1 * ratio, tol: 0.2, unit: "Н", exp: `F₂ = F₁ · ${ratio} = ${f1} · ${ratio} = ${f1 * ratio} Н.` };
+    }
+    case 21: {
+      const h = rnd(1, 12);
+      return { paraId, category: "calc", q: `Знайди тиск води (ρ = 1000 кг/м³) на глибині ${h} м (g = 10 Н/кг):`, type: "num", ans: 10000 * h, tol: 5, unit: "Па", exp: `p = ρ · g · h = 1000 · 10 · ${h} = ${10000 * h} Па.` };
+    }
+    case 22: {
+      const steps = rnd(2, 15);
+      return { paraId, category: "calc", q: `Атмосферний тиск упав на ${steps} мм рт. ст. Яка приблизна висота підйому, якщо кожні 11 м тиск падає на 1 мм рт. ст.?`, type: "num", ans: steps * 11, tol: 1, unit: "м", exp: `h = ${steps} · 11 = ${steps * 11} м.` };
+    }
+    case 23: {
+      const v = pick([0.01, 0.02, 0.05, 0.1]);
+      return { paraId, category: "calc", q: `Тіло об'ємом ${v} м³ повністю занурене у воду (ρ = 1000 кг/м³, g = 10 Н/кг). Яка сила Архімеда діє на нього?`, type: "num", ans: Math.round(1000 * 10 * v), tol: 0.5, unit: "Н", exp: `F_арх = ρ · g · V = 1000 · 10 · ${v} = ${Math.round(1000 * 10 * v)} Н.` };
+    }
+    case 24: {
+      const f = rnd(10, 150);
+      const l = rnd(2, 20);
+      return { paraId, category: "calc", q: `Сила ${f} Н перемістила тіло на ${l} м у своєму напрямку. Яка виконана механічна робота?`, type: "num", ans: f * l, tol: 0.5, unit: "Дж", exp: `A = F · l = ${f} · ${l} = ${f * l} Дж.` };
+    }
+    case 25: {
+      const n = pick([100, 250, 500, 1000]);
+      const t = pick([4, 5, 10, 20]);
+      return { paraId, category: "calc", q: `Виконано роботу ${n * t} Дж за ${t} с. Чому дорівнює потужність?`, type: "num", ans: n, tol: 0.5, unit: "Вт", exp: `N = A / t = ${n * t} / ${t} = ${n} Вт.` };
+    }
+    case 26: {
+      const m = pick([2, 4, 6, 10]);
+      const v = rnd(2, 10);
+      return { paraId, category: "calc", q: `Знайди кінетичну енергію тіла масою ${m} кг, що рухається зі швидкістю ${v} м/с:`, type: "num", ans: (m * v * v) / 2, tol: 0.1, unit: "Дж", exp: `E_k = (m · v²) / 2 = (${m} · ${v}²) / 2 = ${(m * v * v) / 2} Дж.` };
+    }
+    case 27: {
+      const ep = rnd(10, 80) * 10;
+      return { paraId, category: "calc", q: `Тіло мало потенціальну енергію ${ep} Дж і падає без тертя (початкова швидкість 0). Яка кінетична енергія буде біля поверхні?`, type: "num", ans: ep, tol: 0.1, unit: "Дж", exp: `За законом збереження енергії E_k = E_p = ${ep} Дж.` };
+    }
+    case 28:
+    default: {
+      const d1 = pick([2, 3, 4]);
+      const f1 = rnd(20, 60);
+      return { paraId: 28, category: "calc", q: `Ліве плече важеля ${d1} м, до нього прикладено силу ${f1} Н. Яку силу треба прикласти до правого плеча ${1} м для рівноваги?`, type: "num", ans: f1 * d1, tol: 0.1, unit: "Н", exp: `F₁ · d₁ = F₂ · d₂ → ${f1} · ${d1} = F₂ · 1 → F₂ = ${f1 * d1} Н.` };
+    }
+  }
+}
+
+// ============================================================================
+// ГЛОБАЛЬНИЙ СТАН УЧНЯ ТА НАЛАШТУВАННЯ КОНТРОЛЬНОЇ РОБОТИ
+// ============================================================================
+let stats = { solved: 0, streak: 0, stars: 0 };
+const paraCurrentTask = {};
+const paraAnswered = {};
+let marathonMode = "all";
+let marathonTask = null;
+let marathonAnswered = false;
+
+const EXAM_MODES = {
+  sem1: {
+    label: "І семестр (§ 1 – § 14)",
+    desc: "Теми І семестру: пізнання природи, будова речовини, механічний рух та густина речовини.",
+    minPara: 1,
+    maxPara: 14
+  },
+  sem2: {
+    label: "ІІ семестр (§ 15 – § 28)",
+    desc: "Теми ІІ семестру: сили, тиск твердих тіл, рідин і газів, сила Архімеда, робота, енергія та прості механізми.",
+    minPara: 15,
+    maxPara: 28
+  },
+  year: {
+    label: "Річна контрольна (§ 1 – § 28)",
+    desc: "Підсумкова річна робота по всіх розділах курсу фізики 7 класу.",
+    minPara: 1,
+    maxPara: 28
+  }
+};
+let currentExamTerm = "year";
+let examQuestions = [];
+
+function updateTopStats() {
+  document.getElementById("statSolved").textContent = stats.solved;
+  document.getElementById("statStreak").textContent = `${stats.streak} 🔥`;
+  document.getElementById("statStars").textContent = `${stats.stars} ⭐`;
+}
+
+function awardResult(isCorrect) {
+  if (isCorrect) {
+    stats.solved += 1;
+    stats.streak += 1;
+    stats.stars += stats.streak >= 3 ? 2 : 1;
+  } else {
+    stats.streak = 0;
+  }
+  updateTopStats();
+}
+
+// ============================================================================
+// ПОБУДОВА СТОРІНКИ ТА СЕЛЕКТОРА ПАРАГРАФІВ
+// ============================================================================
+function renderTaskHtml(prefix, task) {
+  const letters = ["А", "Б", "В", "Г"];
+  if (task.type === "choice") {
+    return `
+      <div class="opts">
+        ${task.opts.map((o, i) => `
+          <button class="opt" id="${prefix}_opt_${i}" onclick="checkChoice('${prefix}', ${i})">
+            <span class="opt-key">${letters[i]}</span>
+            <span>${o}</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+  }
+  return `
+    <div class="num-row">
+      <input type="text" inputmode="decimal" id="${prefix}_num" class="num-input" placeholder="Число..." onkeydown="if(event.key==='Enter') checkNum('${prefix}')">
+      <span class="unit-tag">${task.unit || ""}</span>
+      <button class="btn sm" id="${prefix}_btn" onclick="checkNum('${prefix}')">Перевірити</button>
+    </div>
+  `;
+}
+
+function buildLinearPage() {
+  const main = document.getElementById("mainStream");
+  let html = "";
+
+  SECTIONS.forEach(sec => {
+    const paras = PARAGRAPHS.filter(p => p.sec === sec.id);
+    html += `
+      <section id="${sec.anchor}">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-tag">${sec.tag}</span>
+            <h2>${sec.title}</h2>
+          </div>
+          <div style="display:grid;gap:26px">
+            ${paras.map(p => {
+              const t = createTask(p.id);
+              paraCurrentTask[p.id] = t;
+              paraAnswered[p.id] = false;
+              const prefix = `p_${p.id}`;
+              return `
+                <article class="para-card" id="p-${p.id}">
+                  <div class="para-top">
+                    <div class="para-art">
+                      ${getParaArtSvg(p.art)}
+                      <div style="font-weight:900;font-size:.82rem;color:var(--primary-dark);margin-top:6px">${p.num}</div>
+                    </div>
+                    <div class="para-story">
+                      <div style="font-size:.76rem;font-weight:900;color:var(--primary);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">${p.num} • Коротко про головне</div>
+                      <h3 style="font-size:1.25rem;font-weight:900;margin-bottom:10px;line-height:1.25">${p.title}</h3>
+                      ${p.story.map(line => `<p>${line}</p>`).join("")}
+                      <div class="para-formula-strip">📐 ${p.formula}</div>
+                    </div>
+                  </div>
+
+                  <div class="mini-trainer" id="box_${prefix}">
+                    <div class="mini-trainer-head">
+                      <span class="mini-badge">♾️ Нескінченний тренажер • ${p.num}</span>
+                      <button class="btn sm ghost" onclick="nextParaTask(${p.id})">🔄 Нове завдання</button>
+                    </div>
+                    <div class="mini-q" id="${prefix}_q">${t.q}</div>
+                    <div id="${prefix}_body">${renderTaskHtml(prefix, t)}</div>
+                    <div class="sol-box" id="${prefix}_sol"></div>
+                    <div class="mini-footer">
+                      <span class="mini-stats" id="${prefix}_cnt">Натисни «Наступне завдання», щоб тренувати цей параграф без кінця</span>
+                      <button class="btn sm mint" onclick="nextParaTask(${p.id})">Наступне завдання →</button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      </section>
+    `;
+  });
+
+  // 3. НЕСКІНЧЕННИЙ МАРАФОН
+  html += `
+    <section id="marathon">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">♾️ Усі теми підряд (§ 1 – § 28)</span>
+          <h2>Нескінченний марафон по всіх параграфах</h2>
+          <p class="lead">Випадкові завдання з усього курсу 7 класу без зупинок — обирай режим і натискай «Наступне завдання» скільки завгодно!</p>
+        </div>
+        <div class="final-box">
+          <div class="mode-pills">
+            <button class="mode-btn active" id="mMode_all" onclick="setMarathonMode('all')">🎲 Усе підряд (§ 1–28)</button>
+            <button class="mode-btn" id="mMode_calc" onclick="setMarathonMode('calc')">🧮 Лише розрахункові задачі</button>
+            <button class="mode-btn" id="mMode_theory" onclick="setMarathonMode('theory')">💡 Лише теорія та поняття</button>
+          </div>
+          <div class="mini-trainer" style="background:var(--card)">
+            <div class="mini-trainer-head">
+              <span class="mini-badge" id="m_badge">Марафон • § 1–28</span>
+              <button class="btn sm ghost" onclick="nextMarathonTask()">🔄 Нове завдання</button>
+            </div>
+            <div class="mini-q" id="m_q"></div>
+            <div id="m_body"></div>
+            <div class="sol-box" id="m_sol"></div>
+            <div class="mini-footer">
+              <span class="mini-stats">Нескінченний потік задач з усіх 28 параграфів</span>
+              <button class="btn sm" onclick="nextMarathonTask()">Наступне завдання →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+
+  // 4. КОНТРОЛЬНА РОБОТА З ВИБОРОМ СЕМЕСТРУ АБО РІЧНОЇ
+  html += `
+    <section id="exam">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">🏆 Підсумкова перевірка (12 балів)</span>
+          <h2>Контрольна робота: семестрова або річна</h2>
+          <p class="lead">Обери, за який період хочеш скласти контрольну: за І семестр, за ІІ семестр чи підсумкову річну роботу. Кожен новий запуск формує свіжий варіант на 12 балів!</p>
+        </div>
+        <div class="hl">
+          <h3 id="examHeaderTitle">📝 Річна контрольна робота (§ 1 – § 28)</h3>
+          <p id="examHeaderDesc">Підсумкова річна робота по всіх розділах курсу фізики 7 класу. 6 завдань по 2 бали.</p>
+
+          <div class="exam-term-pills" role="tablist" aria-label="Вибір контрольної роботи">
+            <button type="button" class="term-btn" id="termBtn_sem1" onclick="setExamTerm('sem1')">
+              📘 За І семестр
+              <span>Параграфи § 1 – § 14</span>
+            </button>
+            <button type="button" class="term-btn" id="termBtn_sem2" onclick="setExamTerm('sem2')">
+              📗 За ІІ семестр
+              <span>Параграфи § 15 – § 28</span>
+            </button>
+            <button type="button" class="term-btn active" id="termBtn_year" onclick="setExamTerm('year')">
+              🏆 Річна контрольна
+              <span>Увесь курс § 1 – § 28</span>
+            </button>
+          </div>
+
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn" onclick="generateInfiniteExamRound()">🎲 Новий варіант цієї контрольної</button>
+          </div>
+        </div>
+        <div class="final-box" id="examRoundBox"></div>
+      </div>
+    </section>
+  `;
+
+  main.innerHTML = html;
+  nextMarathonTask();
+  setExamTerm("year");
+}
+
+// ============================================================================
+// ЛОГІКА ПЕРЕВІРКИ ЗАВДАНЬ, МАРАФОНУ ТА КОНТРОЛЬНОЇ
+// ============================================================================
+function getTaskByPrefix(prefix) {
+  if (prefix === "m") return marathonTask;
+  const id = Number(prefix.replace("p_", ""));
+  return paraCurrentTask[id];
+}
+
+function isAlreadyAnswered(prefix) {
+  if (prefix === "m") return marathonAnswered;
+  const id = Number(prefix.replace("p_", ""));
+  return Boolean(paraAnswered[id]);
+}
+
+function markAnswered(prefix, val) {
+  if (prefix === "m") marathonAnswered = val;
+  else paraAnswered[Number(prefix.replace("p_", ""))] = val;
+}
+
+function showFeedback(prefix, ok, exp) {
+  const sol = document.getElementById(`${prefix}_sol`);
+  awardResult(ok);
+  sol.className = ok ? "sol-box ok" : "sol-box no";
+  sol.innerHTML = ok
+    ? `<div>🎉 <b>Правильно!</b> ${stats.streak >= 3 ? "🔥 Серія 3+ підряд: +2 ⭐" : "+1 ⭐"}</div><div style="margin-top:6px;opacity:.92">${exp}</div>`
+    : `<div>🤔 <b>Не зовсім так.</b> Розбір: ${exp}</div>`;
+}
+
+function checkChoice(prefix, idx) {
+  if (isAlreadyAnswered(prefix)) return;
+  markAnswered(prefix, true);
+  const task = getTaskByPrefix(prefix);
+  const ok = idx === task.ansIdx;
+  task.opts.forEach((_, i) => {
+    const btn = document.getElementById(`${prefix}_opt_${i}`);
+    if (!btn) return;
+    btn.disabled = true;
+    if (i === task.ansIdx) btn.classList.add("correct");
+    else if (i === idx && !ok) btn.classList.add("wrong");
+  });
+  showFeedback(prefix, ok, task.exp);
+}
+
+function checkNum(prefix) {
+  if (isAlreadyAnswered(prefix)) return;
+  const inp = document.getElementById(`${prefix}_num`);
+  const val = parseFloat(inp.value.trim().replace(",", "."));
+  if (isNaN(val)) {
+    inp.style.borderColor = "#ef4444";
+    return;
+  }
+  markAnswered(prefix, true);
+  const task = getTaskByPrefix(prefix);
+  inp.disabled = true;
+  const btn = document.getElementById(`${prefix}_btn`);
+  if (btn) btn.disabled = true;
+  const ok = Math.abs(val - task.ans) <= (task.tol || 0.05);
+  showFeedback(prefix, ok, task.exp);
+}
+
+function nextParaTask(paraId) {
+  const prefix = `p_${paraId}`;
+  const t = createTask(paraId);
+  paraCurrentTask[paraId] = t;
+  paraAnswered[paraId] = false;
+  document.getElementById(`${prefix}_q`).textContent = t.q;
+  document.getElementById(`${prefix}_body`).innerHTML = renderTaskHtml(prefix, t);
+  const sol = document.getElementById(`${prefix}_sol`);
+  sol.className = "sol-box";
+  sol.innerHTML = "";
+  if (t.type === "num") {
+    const inp = document.getElementById(`${prefix}_num`);
+    if (inp) inp.focus();
+  }
+}
+
+function setMarathonMode(mode) {
+  marathonMode = mode;
+  ["all", "calc", "theory"].forEach(m => {
+    document.getElementById(`mMode_${m}`).classList.toggle("active", m === mode);
+  });
+  nextMarathonTask();
+}
+
+function nextMarathonTask() {
+  marathonAnswered = false;
+  let candidate = null;
+  let guard = 0;
+  while (guard < 80) {
+    guard++;
+    const pId = rnd(1, PARAGRAPHS.length);
+    const t = createTask(pId);
+    if (marathonMode === "all" || t.category === marathonMode) {
+      candidate = t;
+      break;
+    }
+  }
+  marathonTask = candidate || createTask(rnd(1, PARAGRAPHS.length));
+  const p = PARAGRAPHS.find(x => x.id === marathonTask.paraId);
+  document.getElementById("m_badge").textContent = `Марафон • ${p.num} (${p.title.split(".")[0]})`;
+  document.getElementById("m_q").textContent = marathonTask.q;
+  document.getElementById("m_body").innerHTML = renderTaskHtml("m", marathonTask);
+  const sol = document.getElementById("m_sol");
+  sol.className = "sol-box";
+  sol.innerHTML = "";
+}
+
+function setExamTerm(term) {
+  currentExamTerm = EXAM_MODES[term] ? term : "year";
+  const cfg = EXAM_MODES[currentExamTerm];
+
+  ["sem1", "sem2", "year"].forEach(key => {
+    const btn = document.getElementById(`termBtn_${key}`);
+    if (btn) btn.classList.toggle("active", key === currentExamTerm);
+  });
+
+  const titleEl = document.getElementById("examHeaderTitle");
+  const descEl = document.getElementById("examHeaderDesc");
+  if (titleEl) titleEl.textContent = `📝 Контрольна робота: ${cfg.label}`;
+  if (descEl) descEl.textContent = `${cfg.desc} 6 завдань по 2 бали (максимум 12 балів).`;
+
+  generateInfiniteExamRound();
+}
+
+function generateInfiniteExamRound() {
+  const cfg = EXAM_MODES[currentExamTerm] || EXAM_MODES.year;
+  examQuestions = [];
+  const usedIds = new Set();
+
+  while (examQuestions.length < 6) {
+    const pId = rnd(cfg.minPara, cfg.maxPara);
+    if (usedIds.has(pId)) continue;
+    usedIds.add(pId);
+    const p = PARAGRAPHS.find(x => x.id === pId);
+    examQuestions.push({ ...createTask(pId), paraNum: p.num });
+  }
+
+  const box = document.getElementById("examRoundBox");
+  box.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+      <h3 style="font-weight:900;font-size:1.22rem">Варіант: ${cfg.label}</h3>
+      <span class="mini-badge">6 завдань × 2 бали = 12 балів</span>
+    </div>
+    ${examQuestions.map((q, idx) => `
+      <div style="margin-bottom:18px;padding-bottom:16px;border-bottom:2px dashed var(--line)">
+        <div style="font-weight:900;margin-bottom:10px">
+          <span style="color:var(--primary)">${idx + 1}. [${q.paraNum}]</span> ${q.q}
+        </div>
+        ${q.type === "choice" ? `
+          <div class="opts">
+            ${q.opts.map((o, oIdx) => `
+              <label class="opt" style="cursor:pointer">
+                <input type="radio" name="exQ_${idx}" value="${oIdx}" style="accent-color:var(--primary)">
+                <span>${o}</span>
+              </label>
+            `).join("")}
+          </div>
+        ` : `
+          <div class="num-row">
+            <input type="text" inputmode="decimal" id="exNum_${idx}" class="num-input" style="width:140px" placeholder="Число...">
+            <span class="unit-tag">${q.unit || ""}</span>
+          </div>
+        `}
+        <div id="exFb_${idx}" style="margin-top:8px;font-size:.86rem;font-weight:800"></div>
+      </div>
+    `).join("")}
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn mint" id="checkExamBtn" onclick="gradeExamRound()">Перевірити контрольну</button>
+      <button type="button" class="btn ghost" onclick="generateInfiniteExamRound()">🔄 Новий варіант (${cfg.label})</button>
+    </div>
+    <div id="examScoreBanner" style="display:none;margin-top:18px;padding:18px;border-radius:18px;background:var(--bg2);border:2px solid var(--primary);text-align:center;font-weight:900"></div>
+  `;
+}
+
+function gradeExamRound() {
+  const cfg = EXAM_MODES[currentExamTerm] || EXAM_MODES.year;
+  let right = 0;
+  examQuestions.forEach((q, idx) => {
+    let ok = false;
+    if (q.type === "choice") {
+      const sel = document.querySelector(`input[name="exQ_${idx}"]:checked`);
+      if (sel && Number(sel.value) === q.ansIdx) ok = true;
+    } else {
+      const val = parseFloat(document.getElementById(`exNum_${idx}`).value.trim().replace(",", "."));
+      if (!isNaN(val) && Math.abs(val - q.ans) <= (q.tol || 0.05)) ok = true;
+    }
+    if (ok) right++;
+    const fb = document.getElementById(`exFb_${idx}`);
+    fb.style.color = ok ? "#047857" : "#b91c1c";
+    fb.textContent = `${ok ? "✅ Правильно (+2 бали): " : "❌ Помилка. "}${q.exp}`;
+  });
+  stats.stars += right;
+  stats.solved += right;
+  updateTopStats();
+
+  const banner = document.getElementById("examScoreBanner");
+  banner.style.display = "block";
+  banner.innerHTML = `<div style="font-size:1.9rem;color:var(--pink)">${right * 2} / 12 балів</div><div style="color:var(--muted);margin-top:4px">${cfg.label} • Правильно ${right} із 6 завдань. Натисни «Новий варіант», щоб пройти ще один!</div>`;
+  document.getElementById("checkExamBtn").disabled = true;
+}
+
+// ============================================================================
+// ТЕЛЕПОРТАЦІЯ ПО РОЗДІЛАХ (НИЖНЯ ПАНЕЛЬ ТА ВЕРХНІ ПОСИЛАННЯ)
+// ============================================================================
+function setActiveNavTarget(targetId) {
+  document.querySelectorAll("#topicRail .rail-dot").forEach(dot => {
+    dot.classList.toggle("on", dot.dataset.target === targetId);
+  });
+  document.querySelectorAll("#topNavLinks a").forEach(link => {
+    link.classList.toggle("active-sec", link.dataset.target === targetId);
+  });
+}
+
+function teleportToSection(targetId) {
+  const targetEl = document.getElementById(targetId);
+  if (!targetEl) return;
+
+  setActiveNavTarget(targetId);
+
+  if (targetId === "top") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    return;
+  }
+
+  const navHeight = 76;
+  const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - navHeight;
+  window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+
+  // Резервний метод для вбудованих iframe/прев'ю-середовищ, де window.scrollTo може ігноруватися
+  try {
+    targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (_) {}
+}
+
+function initNavigationSync() {
+  const navTargets = ["top", "sec-1", "sec-2", "sec-3", "sec-4", "marathon", "exam"];
+
+  document.querySelectorAll("[data-target]").forEach(el => {
+    el.addEventListener("click", (e) => {
+      const targetId = el.getAttribute("data-target");
+      if (!targetId) return;
+      e.preventDefault();
+      teleportToSection(targetId);
+    });
+  });
+
+  function updateActiveOnScroll() {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    document.getElementById("progress").style.width = `${pct}%`;
+
+    const offset = 140;
+    let current = "top";
+    for (const id of navTargets) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      if (el.getBoundingClientRect().top <= offset) {
+        current = id;
+      }
+    }
+    setActiveNavTarget(current);
+  }
+
+  window.addEventListener("scroll", updateActiveOnScroll, { passive: true });
+  updateActiveOnScroll();
+}
+
+// ============================================================================
+// ТЕМА, ПІДСВІТКА КАРТОК ТА ІНІЦІАЛІЗАЦІЯ
+// ============================================================================
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const html = document.documentElement;
+  html.setAttribute("data-theme", html.getAttribute("data-theme") === "dark" ? "light" : "dark");
+});
+
+document.addEventListener("mousemove", e => {
+  const card = e.target.closest(".para-card");
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+  card.style.setProperty("--my", `${e.clientY - r.top}px`);
+});
+
+window.onload = function () {
+  buildLinearPage();
+  updateTopStats();
+  initNavigationSync();
+};
+</script>
+</body>
+</html>
